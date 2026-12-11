@@ -1,0 +1,5 @@
+# Signing key for the APK: never publish
+*.jks
+*.keystore
+# Build output
+android/build/
