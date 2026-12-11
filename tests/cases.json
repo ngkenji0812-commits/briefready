@@ -1,0 +1,237 @@
+[
+  {
+    "name": "01 bakery (proposal example)",
+    "text": "Hi! I need a modern website for my bakery, Roti Hangat, ASAP. It should show our menu and have a way for people to order. Maybe a gallery too. I'll send photos of our cakes. Budget is around 3 million rupiah. We need it live by 20 January.",
+    "expect": [
+      ["Confirmed", "deliverable", "website for my bakery"],
+      ["Confirmed", "feature", "show our menu"],
+      ["Unclear", "feature", "way for people to order"],
+      ["Unclear", "feature", "Maybe a gallery"],
+      ["Confirmed", "responsibility", "send photos"],
+      ["Unclear", "budget", "around 3 million"],
+      ["Confirmed", "deadline", "20 January"],
+      ["Unclear", "deadline", "ASAP"],
+      ["Unclear", "style", "modern"]
+    ],
+    "missing": ["pages", "done", "content", "hosting", "revisions"]
+  },
+  {
+    "name": "02 dentist clear request",
+    "text": "We need a website for our dental clinic. It needs 4 pages: Home, Services, Team and Contact. The contact page must have a booking form. Our budget is Rp 5.000.000. Deadline is 15 March 2027. We already have the domain senyumdental.id and hosting.",
+    "expect": [
+      ["Confirmed", "deliverable", "website for our dental clinic"],
+      ["Confirmed", "pages", "4 pages"],
+      ["Confirmed", "budget", "5.000.000"],
+      ["Confirmed", "deadline", "15 March 2027"],
+      ["Confirmed", "hosting", "domain"]
+    ],
+    "missing": ["done", "content", "style", "revisions"]
+  },
+  {
+    "name": "03 photographer portfolio, vague style",
+    "text": "hey, looking for a clean and elegant portfolio website for my photography. should be simple and fast. i have about 40 photos to show. no rush but maybe next month?",
+    "expect": [
+      ["Confirmed", "deliverable", "portfolio website"],
+      ["Unclear", "style", "clean"],
+      ["Unclear", "style", "elegant"],
+      ["Unclear", "style", "simple"],
+      ["Unclear", "style", "fast"],
+      ["Unclear", "deadline", "next month"]
+    ],
+    "missing": ["pages", "done", "budget", "hosting", "revisions"]
+  },
+  {
+    "name": "04 conflicting deadlines",
+    "text": "Can you build a landing page for our app launch? It must be ready by 1 February. Actually the event is on 25 January so we need it before then.",
+    "expect": [
+      ["Unclear", "deadline", "1 February"]
+    ],
+    "missing": ["done", "budget", "hosting", "style", "revisions"]
+  },
+  {
+    "name": "05 online shop with list",
+    "text": "I want an online store for my batik business.\n- product catalogue with prices\n- shopping cart and checkout\n- payment by bank transfer\n- WhatsApp button\nI will write the product descriptions myself. Budget: 8 juta.",
+    "expect": [
+      ["Confirmed", "deliverable", "online store"],
+      ["Confirmed", "feature", "product catalogue"],
+      ["Confirmed", "feature", "shopping cart"],
+      ["Confirmed", "feature", "payment by bank transfer"],
+      ["Confirmed", "feature", "WhatsApp button"],
+      ["Confirmed", "responsibility", "write the product descriptions"],
+      ["Confirmed", "budget", "8 juta"]
+    ],
+    "missing": ["pages", "deadline", "done", "hosting", "style", "revisions"]
+  },
+  {
+    "name": "06 cheap and quick",
+    "text": "Need a cheap website quickly for my laundry shop. Just something simple with our prices and location.",
+    "expect": [
+      ["Unclear", "budget", "cheap"],
+      ["Unclear", "deadline", "quickly"],
+      ["Unclear", "style", "simple"]
+    ],
+    "missing": ["pages", "done", "content", "hosting", "revisions"]
+  },
+  {
+    "name": "07 school club site",
+    "text": "Our robotics club wants a website. It should have a news section and a gallery of our competitions. Each member will send a short bio. We'd like dark blue and white colours. It has to work on phones.",
+    "expect": [
+      ["Confirmed", "deliverable", "website"],
+      ["Confirmed", "feature", "news section"],
+      ["Confirmed", "style", "dark blue and white"],
+      ["Confirmed", "constraint", "work on phones"]
+    ],
+    "missing": ["pages", "deadline", "done", "budget", "hosting", "revisions"]
+  },
+  {
+    "name": "08 emoji and casing",
+    "text": "HELLO 😊 i need website for my cafe ☕ asap!! menu + location map pls. budget around $300",
+    "expect": [
+      ["Confirmed", "deliverable", "website for my cafe"],
+      ["Unclear", "deadline", "asap"],
+      ["Unclear", "budget", "around $300"]
+    ],
+    "missing": ["pages", "done", "content", "hosting", "style", "revisions"]
+  },
+  {
+    "name": "09 relative deadline",
+    "text": "Please make a one-page website for my wedding organiser business. It should be done by the end of the month. I'll pay 2 million.",
+    "expect": [
+      ["Confirmed", "deliverable", "one-page website"],
+      ["Unclear", "deadline", "end of the month"],
+      ["Confirmed", "budget", "2 million"]
+    ],
+    "missing": ["done", "content", "hosting", "style", "revisions"]
+  },
+  {
+    "name": "10 hedges everywhere",
+    "text": "We might need a blog, and possibly a newsletter signup. Ideally the site is bilingual. Not sure about the budget yet.",
+    "expect": [
+      ["Unclear", "feature", "might need a blog"],
+      ["Unclear", "feature", "possibly a newsletter"],
+      ["Unclear", "budget", "Not sure"]
+    ],
+    "missing": ["deadline", "done", "hosting", "revisions"]
+  },
+  {
+    "name": "11 question form",
+    "text": "I need a website for my tutoring centre with a schedule of classes. Can you also make the logo?",
+    "expect": [
+      ["Confirmed", "deliverable", "website for my tutoring centre"],
+      ["Unclear", "deliverable", "make the logo"]
+    ],
+    "missing": ["pages", "deadline", "done", "budget", "hosting", "revisions"]
+  },
+  {
+    "name": "12 done and revisions",
+    "text": "Build a company profile website with 5 pages. The project is done when my manager approves the final version. Two rounds of revisions are included. You will handle the hosting setup. Launch by 30 June.",
+    "expect": [
+      ["Confirmed", "pages", "5 pages"],
+      ["Confirmed", "done", "approves"],
+      ["Confirmed", "revisions", "rounds of revisions"],
+      ["Confirmed", "hosting", "hosting setup"],
+      ["Confirmed", "deadline", "30 June"]
+    ],
+    "missing": ["budget", "style"]
+  },
+  {
+    "name": "13 budget conflict",
+    "text": "Website for my gym. Budget is 4 million. Actually my partner says we can only pay 3 million.",
+    "expect": [
+      ["Unclear", "budget", "4 million"],
+      ["Unclear", "budget", "3 million"]
+    ],
+    "missing": ["pages", "features", "deadline", "done", "hosting", "style", "revisions"]
+  },
+  {
+    "name": "14 some pages",
+    "text": "I want a site for my band with some pages about us and a few videos. Also a contact form.",
+    "expect": [
+      ["Unclear", "pages", "some pages"],
+      ["Confirmed", "feature", "contact form"]
+    ],
+    "missing": ["deadline", "done", "budget", "hosting", "revisions"]
+  },
+  {
+    "name": "15 user-friendly and professional",
+    "text": "We need a professional, user-friendly website for our accounting firm. Visitors can download tax guides. We will provide all the text.",
+    "expect": [
+      ["Confirmed", "deliverable", "website for our accounting firm"],
+      ["Unclear", "style", "professional"],
+      ["Unclear", "style", "user-friendly"],
+      ["Confirmed", "feature", "download tax guides"],
+      ["Confirmed", "responsibility", "provide all the text"]
+    ],
+    "missing": ["pages", "deadline", "done", "budget", "hosting", "revisions"]
+  },
+  {
+    "name": "16 approximate deadline phrasing",
+    "text": "Need a landing page for a charity run. Should go live in 2 weeks. Registration form needed. Budget around 1.5 million.",
+    "expect": [
+      ["Confirmed", "deliverable", "landing page"],
+      ["Unclear", "deadline", "in 2 weeks"],
+      ["Unclear", "budget", "around 1.5 million"]
+    ],
+    "missing": ["done", "content", "hosting", "style", "revisions"]
+  },
+  {
+    "name": "17 numeric date",
+    "text": "Make a website for my florist shop. Pages: Home, Bouquets, Order, Contact. Must be live before 14/02/2027.",
+    "expect": [
+      ["Confirmed", "deliverable", "website for my florist shop"],
+      ["Confirmed", "pages", "Pages:"],
+      ["Confirmed", "deadline", "14/02/2027"]
+    ],
+    "missing": ["done", "budget", "content", "hosting", "style", "revisions"]
+  },
+  {
+    "name": "18 Rp abbreviation does not split",
+    "text": "Budget Rp. 2.500.000 for a simple website for my mom's catering. She will send the menu and photos.",
+    "expect": [
+      ["Confirmed", "budget", "2.500.000"],
+      ["Unclear", "style", "simple"],
+      ["Confirmed", "responsibility", "send the menu"]
+    ],
+    "missing": ["pages", "deadline", "done", "hosting", "revisions"]
+  },
+  {
+    "name": "19 etc list",
+    "text": "The website needs a menu, reservations, reviews etc. We have a logo already.",
+    "expect": [
+      ["Unclear", "feature", "etc"],
+      ["Confirmed", "responsibility", "We have a logo"]
+    ],
+    "missing": ["pages", "deadline", "done", "budget", "hosting", "revisions"]
+  },
+  {
+    "name": "20 very short",
+    "text": "Need a website. Thanks!",
+    "expect": [
+      ["Confirmed", "deliverable", "website"]
+    ],
+    "missing": ["pages", "features", "deadline", "done", "content", "budget", "hosting", "style", "revisions"]
+  },
+  {
+    "name": "21 maintenance and domain",
+    "text": "I need a website for my car rental. It should list our cars with prices and have an online booking calendar. I want monthly maintenance after launch. Please also register the domain for me.",
+    "expect": [
+      ["Confirmed", "deliverable", "website for my car rental"],
+      ["Confirmed", "feature", "list our cars"],
+      ["Confirmed", "revisions", "maintenance"],
+      ["Confirmed", "hosting", "domain"]
+    ],
+    "missing": ["pages", "deadline", "done", "budget", "style"]
+  },
+  {
+    "name": "22 multiline WhatsApp style",
+    "text": "Halo kak\nI want website for my nasi goreng stall\nshow menu & prices\norder via WhatsApp\nmaybe instagram feed\ncan finish this week?\nthanks",
+    "expect": [
+      ["Confirmed", "deliverable", "website for my nasi goreng stall"],
+      ["Confirmed", "feature", "show menu"],
+      ["Confirmed", "feature", "order via WhatsApp"],
+      ["Unclear", "feature", "maybe instagram"],
+      ["Unclear", "deadline", "this week"]
+    ],
+    "missing": ["pages", "done", "budget", "hosting", "style", "revisions"]
+  }
+]

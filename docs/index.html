@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="BriefReady turns a vague project request into a draft brief: what is confirmed, what is unclear, what is missing, and the questions to ask the client.">
+<title>BriefReady — turn a vague request into a clear brief</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo" src="icon.svg" alt="" width="28" height="28">
+    <span class="brand-name">BriefReady</span>
+  </div>
+  <nav class="steps" aria-label="Steps">
+    <button class="step-tab is-active" type="button" data-step="paste" aria-current="step"><span class="step-num">1</span> Paste</button>
+    <button class="step-tab" type="button" data-step="review" disabled><span class="step-num">2</span> Review</button>
+    <button class="step-tab" type="button" data-step="brief" disabled><span class="step-num">3</span> Brief</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ STEP 1: PASTE ============ -->
+  <section class="screen is-active" id="screen-paste" aria-labelledby="paste-title">
+    <div class="layout layout-paste">
+      <div class="panel panel-main">
+        <div class="panel-head">
+          <h1 class="panel-title" id="paste-title">Paste one project request</h1>
+          <span class="counter" id="char-count">0 / 5,000</span>
+        </div>
+        <label class="sr-only" for="request">Project request</label>
+        <textarea id="request" maxlength="5000" rows="10" spellcheck="false"
+          placeholder="Paste the client's message here, for example: &quot;Hi! I need a modern website for my bakery ASAP…&quot;"></textarea>
+        <p class="error" id="paste-error" role="alert" hidden></p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="btn-review">Review request</button>
+          <button class="btn btn-ghost" type="button" id="btn-example">Try an example</button>
+          <button class="btn btn-ghost" type="button" id="btn-clear">Clear</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <h2 class="panel-label">Project type</h2>
+          <label class="sr-only" for="ptype">Project type</label>
+          <select id="ptype">
+            <option value="auto">Detect automatically</option>
+            <option value="website">Website</option>
+          </select>
+          <p class="hint" id="ptype-hint">Round 2 version: rules are written for website requests.</p>
+        </div>
+        <div class="panel">
+          <h2 class="panel-label">How it works</h2>
+          <ul class="how">
+            <li><span class="chip chip-ok">Confirmed</span> stated clearly, with the client's exact words</li>
+            <li><span class="chip chip-un">Unclear</span> stated with vague words, with the reason</li>
+            <li><span class="chip chip-mi">Missing</span> an important decision the request does not settle</li>
+          </ul>
+          <p class="hint">Nothing is guessed. Anything not confirmed is marked <em>To be confirmed</em>.</p>
+        </div>
+        <div class="panel panel-privacy">
+          <p><strong>Private:</strong> your text is analysed on this device and never sent anywhere. Your draft is kept only in this browser until you clear it.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2: REVIEW ============ -->
+  <section class="screen" id="screen-review" aria-labelledby="review-title" hidden>
+    <div class="layout layout-review">
+      <div class="col col-original">
+        <div class="panel">
+          <div class="panel-head">
+            <h1 class="panel-label" id="review-title">Original request</h1>
+            <span class="hint">Select words to add a point</span>
+          </div>
+          <div class="original" id="original" tabindex="0" aria-label="Original request with highlighted phrases"></div>
+          <div class="legend">
+            <span class="mark mark-ok">green</span> Confirmed
+            <span class="mark mark-un">amber</span> Unclear
+          </div>
+          <div class="addbar" id="addbar" hidden>
+            <p class="addbar-quote">Add "<span id="addbar-text"></span>" as</p>
+            <div class="addbar-row">
+              <label class="sr-only" for="add-cat">Category</label>
+              <select id="add-cat">
+                <option value="deliverable">Deliverable</option>
+                <option value="feature">Feature</option>
+                <option value="pages">Pages</option>
+                <option value="deadline">Deadline / date</option>
+                <option value="budget">Budget</option>
+                <option value="responsibility">Responsibility</option>
+                <option value="constraint">Constraint</option>
+                <option value="style">Style</option>
+                <option value="other">Other</option>
+              </select>
+              <label class="sr-only" for="add-label">Label</label>
+              <select id="add-label">
+                <option value="Confirmed">Confirmed</option>
+                <option value="Unclear">Unclear</option>
+              </select>
+              <button class="btn btn-primary btn-sm" type="button" id="btn-add">Add point</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="btn-add-cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 class="panel-label">Coverage</h2>
+          <div id="coverage"></div>
+        </div>
+      </div>
+
+      <div class="col col-points">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-label">Points found</h2>
+            <span class="counts" id="counts"></span>
+          </div>
+          <div id="points"></div>
+        </div>
+        <div class="actions actions-end">
+          <button class="btn btn-ghost" type="button" id="btn-back-paste">Edit request</button>
+          <button class="btn btn-primary" type="button" id="btn-to-brief">See the brief</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3: BRIEF ============ -->
+  <section class="screen" id="screen-brief" aria-labelledby="brief-title" hidden>
+    <div class="layout layout-brief">
+      <div class="col col-brief">
+        <div class="panel">
+          <div class="panel-head">
+            <h1 class="panel-label" id="brief-title">Draft brief (editable)</h1>
+            <span class="hint">Confirmed details only</span>
+          </div>
+          <div class="brief" id="brief"></div>
+          <div class="actions">
+            <button class="btn btn-soft btn-sm" type="button" data-copy="brief">Copy brief</button>
+            <button class="btn btn-soft btn-sm share-only" type="button" data-share="brief" hidden>Share brief</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 class="panel-label">Deliverables checklist</h2>
+          <ul class="checklist" id="checklist"></ul>
+          <div class="actions">
+            <button class="btn btn-soft btn-sm" type="button" data-copy="checklist">Copy checklist</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col col-questions">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-label">Questions for the client</h2>
+            <span class="hint">Priority order</span>
+          </div>
+          <ol class="questions" id="questions"></ol>
+          <button class="linkish" type="button" id="btn-more" hidden></button>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" data-copy="questions">Copy questions</button>
+            <button class="btn btn-soft share-only" type="button" data-share="questions" hidden>Share questions</button>
+          </div>
+        </div>
+        <div class="actions actions-end">
+          <button class="btn btn-ghost" type="button" id="btn-back-review">Back to review</button>
+          <button class="btn btn-ghost" type="button" id="btn-new">New request</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>BriefReady · Team ASCEND · TryHackingMe Hackathon 2026 · Works offline · Nothing leaves your device</p>
+  <p id="apk-line"><a href="BriefReady.apk" download>Download the Android app (APK, 45 KB)</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="rules.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
