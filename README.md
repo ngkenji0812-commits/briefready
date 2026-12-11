@@ -4,7 +4,7 @@
 
 Team **ASCEND** (solo: Hizkia Kenji Ng) · TryHackingMe Hackathon 2026 · Round 2: The Build
 
-- **Live web app:** _LIVE_LINK_
+- **Live web app:** https://ngkenji0812-commits.github.io/briefready/
 - **Android app:** [BriefReady.apk](docs/BriefReady.apk) (45 KB; Android 7.0 or newer; works offline)
 
 Paste one client message, such as *"Hi! I need a modern website for my bakery, Roti Hangat, ASAP…"*, and BriefReady shows:
